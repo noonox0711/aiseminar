@@ -80,6 +80,9 @@
   .pay b{color:var(--ink);}
   .done a{display:inline-block;margin-top:16px;color:var(--accent-2);font-weight:800;font-size:14px;}
   .foot{margin-top:22px;font-size:12.5px;color:var(--muted);text-align:center;}
+  .chat{display:block;margin-top:14px;padding:12px;border-radius:12px;background:#FEE500;color:#191919;font-weight:900;font-size:15px;text-decoration:none;text-align:center;}
+  .help{margin-top:18px;text-align:center;font-size:14px;color:var(--sub);}
+  .help a{color:var(--accent-2);font-weight:800;}
   [hidden]{display:none !important;}
 </style>
 </head>
@@ -147,10 +150,12 @@
     <div class="big" id="dBig"></div>
     <div class="who" id="dWho"></div>
     <div class="pay" id="dPay"></div>
-    <p>잘못 고르셨으면 안내 문자에 답장 주세요. 바꿔 드립니다.</p>
+    <p>온라인/오프라인을 바꾸거나 문의가 있으시면 오픈채팅으로 연락 주세요.</p>
+    <a class="chat" href="https://open.kakao.com/o/skL5yp0h" target="_blank" rel="noopener">💬 카카오톡 오픈채팅으로 문의</a>
     <a href="#" id="again">다른 분 신청하기</a>
   </section>
 
+  <div class="help">문의·신청 변경은 <a href="https://open.kakao.com/o/skL5yp0h" target="_blank" rel="noopener">카카오톡 오픈채팅</a>으로 연락 주세요.</div>
   <div class="foot">진행 · 안원우 원장님</div>
 </main>
 
@@ -224,7 +229,7 @@ $("send").addEventListener("click", async () => {
     try { localStorage.setItem(KEY, JSON.stringify(pending)); } catch (e) {}
     showDone(pending);
   } catch (e) {
-    if (e && e.code === "permission-denied") fail("이미 같은 이름과 번호로 신청하셨어요. 온라인/오프라인을 바꾸시려면 안내 문자에 답장 주세요.", "err2");
+    if (e && e.code === "permission-denied") fail("이미 같은 이름과 번호로 신청하셨어요. 온라인/오프라인을 바꾸시려면 아래 카카오톡 오픈채팅으로 연락 주세요.", "err2");
     else fail("신청이 저장되지 않았어요. 잠시 뒤 다시 눌러 주세요.", "err2");
   } finally { $("send").disabled = false; $("send").textContent = "이걸로 신청"; }
 });
@@ -233,7 +238,7 @@ function showDone({ mode, name, phone }){
   $("dBig").innerHTML = bigHtml(mode);
   $("dWho").textContent = `${name} · ${prettyPhone(phone)}`;
   $("dPay").innerHTML = ACCOUNT
-    ? `<b>참가비 ${MODES[mode].pr}</b> 입금 계좌<br><b>${ACCOUNT}</b><br>입금자명이 신청자와 다르면 안내 문자에 알려 주세요.`
+    ? `<b>참가비 ${MODES[mode].pr}</b> 입금 계좌<br><b>${ACCOUNT}</b><br>입금자명이 신청자와 다르면 오픈채팅으로 알려 주세요.`
     : `<b>참가비 ${MODES[mode].pr}</b> 입금 계좌는 <b>문자로 안내</b>드립니다.`;
   show("done"); top("done");
 }
