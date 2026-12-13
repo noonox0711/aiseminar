@@ -81,6 +81,18 @@
   .done a{display:inline-block;margin-top:16px;color:var(--accent-2);font-weight:800;font-size:14px;}
   .foot{margin-top:22px;font-size:12.5px;color:var(--muted);text-align:center;}
   .chat{display:block;margin-top:14px;padding:12px;border-radius:12px;background:#FEE500;color:#191919;font-weight:900;font-size:15px;text-decoration:none;text-align:center;}
+  .look summary{cursor:pointer;font-size:16px;font-weight:900;list-style:none;display:flex;justify-content:space-between;align-items:center;}
+  .look summary::-webkit-details-marker{display:none;}
+  .look summary::after{content:"열기 ▾";font-size:13px;font-weight:800;color:var(--accent);}
+  .look[open] summary::after{content:"닫기 ▴";}
+  .look .row{display:flex;gap:8px;margin-top:12px;}
+  .look .row input{flex:1;min-width:0;}
+  .look .lgo{border:none;border-radius:11px;background:var(--ink);color:#fff;font-weight:900;font-size:15px;padding:0 16px;white-space:nowrap;}
+  .res{margin-top:12px;}
+  .res dl{margin:10px 0 0;display:grid;grid-template-columns:72px 1fr;row-gap:6px;font-size:14.5px;}
+  .res dt{color:var(--muted);font-weight:800;}
+  .res dd{margin:0;font-weight:700;}
+  .ok{color:#2F855A;} .yet{color:#B7791F;}
   .help{margin-top:18px;text-align:center;font-size:14px;color:var(--sub);}
   .help a{color:var(--accent-2);font-weight:800;}
   [hidden]{display:none !important;}
@@ -154,6 +166,20 @@
     <a class="chat" href="https://open.kakao.com/o/skL5yp0h" target="_blank" rel="noopener">💬 카카오톡 오픈채팅으로 문의</a>
     <a href="#" id="again">다른 분 신청하기</a>
   </section>
+
+  <details class="card look" id="look">
+    <summary>내 신청 확인하기</summary>
+    <form id="lf" novalidate>
+      <label class="f" for="lname">이름</label>
+      <input type="text" id="lname" maxlength="20" autocomplete="name" placeholder="신청할 때 적은 이름">
+      <label class="f" for="lphone">휴대폰 번호</label>
+      <div class="row">
+        <input type="tel" id="lphone" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="010-1234-5678">
+        <button class="lgo" type="submit" id="lgo">확인</button>
+      </div>
+    </form>
+    <div class="res" id="lres" hidden></div>
+  </details>
 
   <div class="help">문의·신청 변경은 <a href="https://open.kakao.com/o/skL5yp0h" target="_blank" rel="noopener">카카오톡 오픈채팅</a>으로 연락 주세요.</div>
   <div class="foot">진행 · 안원우 원장님</div>
@@ -248,6 +274,33 @@ $("again").addEventListener("click", e => {
   try { localStorage.removeItem(KEY); } catch (err) {}
   pending = null; $("f").reset(); show("formCard"); top("formCard");
 });
+
+// ── 내 신청 확인하기: 이름 + 번호가 둘 다 맞으면 그 신청 한 건만 읽는다(목록은 못 본다) ──
+$("lphone").addEventListener("input", e => { e.target.value = prettyPhone(digits(e.target.value).slice(0, 11)); });
+const lres = html => { $("lres").innerHTML = html; $("lres").hidden = false; };
+$("lf").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const name = $("lname").value.replace(/\s+/g, ""), phone = digits($("lphone").value);
+  if (!name || !/^01[016789][0-9]{7,8}$/.test(phone)) return lres('<div class="err">이름과 휴대폰 번호를 확인해 주세요.</div>');
+  $("lgo").disabled = true; $("lgo").textContent = "확인 중…";
+  try {
+    const s = await getDoc(doc(db, COL, `${phone}_${name}`));
+    if (!s.exists()) return lres('<div class="err">이 이름과 번호로 된 신청이 없어요. 신청할 때 적은 이름 그대로 넣어 주세요.</div>');
+    const d = s.data(), m = MODES[d.mode] ? d.mode : "online";
+    const t = d.createdAt && d.createdAt.toDate ? d.createdAt.toDate() : null;
+    const when = t ? `${t.getMonth()+1}/${t.getDate()} ${String(t.getHours()).padStart(2,"0")}:${String(t.getMinutes()).padStart(2,"0")}` : "";
+    lres(`<div class="big">${bigHtml(m)}</div>
+      <dl>
+        <dt>신청자</dt><dd>${esc(d.name)} · ${prettyPhone(d.phone)}</dd>
+        <dt>신청 시각</dt><dd>${when}</dd>
+        <dt>접수 문자</dt><dd>${d.sms ? (d.sms.ok ? '<span class="ok">보냄</span>' : '<span class="yet">못 보냄 · 오픈채팅으로 문의해 주세요</span>') : "보내는 중"}</dd>
+        <dt>입금</dt><dd>${d.paid ? '<span class="ok">확인됨 ✓</span>' : `<span class="yet">확인 전</span> · ${MODES[m].pr}${ACCOUNT ? `<br>${ACCOUNT}` : ""}`}</dd>
+      </dl>`);
+  } catch (e) {
+    lres('<div class="err">지금 확인할 수 없어요. 잠시 뒤 다시 눌러 주세요.</div>');
+  } finally { $("lgo").disabled = false; $("lgo").textContent = "확인"; }
+});
+const esc = v => String(v ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 // 이미 신청한 기기로 다시 열면 접수 화면을 보여 준다
 try { const o = JSON.parse(localStorage.getItem(KEY) || "null"); if (o && MODES[o.mode]) showDone(o); } catch (e) {}
