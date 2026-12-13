@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AI 세미나 · 신청</title>
+<meta property="og:title" content="AI 세미나 · 필요한 페이지는 직접 만들어 씁니다">
+<meta property="og:description" content="12/28(월) 밤 11:30 · ONLINE 3만원 / OFFLINE 5만원 · 겨울특강·보강 신청 페이지를 만들고 듀엣 보고까지">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"/>
+<style>
+  /* 포스터 aurora 테마와 같은 색 */
+  :root{ --ink:#17142B; --sub:#56517A; --muted:#8A85A8; --line:#CEC8EC; --card:#FFFFFF;
+         --accent:#6B4CF6; --accent-2:#5236D6; --soft:#EEEAFF; --bad:#B4321F; --bad-soft:#FBE9E6; }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:linear-gradient(135deg,#ECE6FF 0%,#DDEBFF 50%,#DDF8EF 100%) fixed;color:var(--ink);
+    font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.55;word-break:keep-all;}
+  main{max-width:520px;margin:0 auto;padding:28px 16px 48px;}
+  .pre{font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--accent);}
+  h1{font-size:34px;font-weight:900;letter-spacing:-.03em;line-height:1.18;margin:8px 0 12px;}
+  .lead{font-size:15.5px;color:var(--sub);margin:0;}
+  .lead b{color:var(--ink);}
+  .chip{display:inline-block;background:var(--accent);color:#fff;font-weight:900;font-size:14px;padding:3px 10px;border-radius:8px;margin-right:4px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:18px;box-shadow:0 6px 24px rgba(60,40,160,.06);}
+  .when{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+  .when b{font-size:22px;font-weight:900;}
+  .when span{color:var(--sub);font-size:14.5px;font-weight:700;}
+  .notes{list-style:none;margin:12px 0 0;padding:12px 0 0;border-top:1px dashed var(--line);font-size:14.5px;font-weight:700;}
+  .notes li{margin:5px 0;padding-left:16px;position:relative;}
+  .notes li::before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--accent);}
+  h2{font-size:18px;font-weight:900;margin:0 0 4px;}
+  .h2sub{font-size:14px;color:var(--sub);margin:0 0 14px;}
+  .step{display:inline-block;font-size:12.5px;font-weight:900;color:var(--accent);margin-bottom:4px;}
+
+  /* 온라인/오프라인 고르기 — 기본 선택 없음 */
+  .modes{display:grid;gap:10px;}
+  .mode{position:relative;display:block;border:2px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;background:#fff;}
+  .mode input{position:absolute;opacity:0;pointer-events:none;}
+  .mode .top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
+  .mode .nm{font-size:13px;font-weight:900;letter-spacing:.1em;color:var(--accent);}
+  .mode .pr{font-size:22px;font-weight:900;}
+  .mode .ds{font-size:14.5px;color:var(--sub);font-weight:600;margin-top:2px;}
+  .mode .plus{font-size:14px;font-weight:800;color:var(--accent-2);margin-top:4px;}
+  .mode:has(input:checked){border-color:var(--accent);background:var(--soft);box-shadow:0 0 0 3px rgba(107,76,246,.15);}
+  .mode:has(input:checked) .nm::after{content:" ✓ 선택됨";letter-spacing:0;}
+  .mode:has(input:disabled){opacity:.55;cursor:not-allowed;}
+  .mode .closed{display:none;font-size:13.5px;font-weight:800;color:var(--bad);margin-top:4px;}
+  .mode:has(input:disabled) .closed{display:block;}
+
+  label.f{display:block;font-size:14px;font-weight:800;color:var(--sub);margin:14px 0 6px;}
+  input[type=text],input[type=tel]{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);}
+  input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(107,76,246,.15);}
+  .agree{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;color:var(--sub);cursor:pointer;}
+  .agree input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);flex:none;}
+  .agree b{color:var(--ink);}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;}
+  button{font:inherit;cursor:pointer;}
+  .go{width:100%;margin-top:18px;border:none;border-radius:12px;background:var(--accent);color:#fff;font-size:17px;font-weight:900;padding:15px;}
+  .go:hover{background:var(--accent-2);}
+  .go:disabled{opacity:.6;cursor:default;}
+  .ghost{width:100%;margin-top:10px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--sub);font-size:15px;font-weight:800;padding:12px;}
+  .err{margin-top:12px;padding:11px 13px;border-radius:10px;background:var(--bad-soft);color:var(--bad);font-size:14px;font-weight:700;}
+
+  /* 확인 화면 */
+  .confirm{border:2px solid var(--accent);}
+  .big{border-radius:14px;background:var(--soft);padding:18px;text-align:center;margin:4px 0 12px;}
+  .big .nm{font-size:15px;font-weight:900;letter-spacing:.14em;color:var(--accent);}
+  .big .pr{font-size:34px;font-weight:900;margin:2px 0;}
+  .big .ds{font-size:15px;font-weight:800;color:var(--ink);}
+  .big .ds2{font-size:14px;font-weight:700;color:var(--sub);margin-top:2px;}
+  .who{font-size:15px;font-weight:800;text-align:center;}
+  .ask{font-size:14.5px;color:var(--sub);text-align:center;margin:12px 0 0;}
+
+  .done{text-align:center;}
+  .done .ic{font-size:44px;line-height:1;}
+  .done h2{font-size:22px;margin:12px 0 10px;}
+  .done p{font-size:15px;color:var(--sub);margin:12px 0 0;}
+  .pay{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px dashed var(--line);font-size:14.5px;color:var(--sub);text-align:left;}
+  .pay b{color:var(--ink);}
+  .done a{display:inline-block;margin-top:16px;color:var(--accent-2);font-weight:800;font-size:14px;}
+  .foot{margin-top:22px;font-size:12.5px;color:var(--muted);text-align:center;}
+  [hidden]{display:none !important;}
+</style>
+</head>
+<body>
+<main>
+  <div class="pre">ON/OFFLINE SEMINAR</div>
+  <h1>필요한 페이지는<br>직접 만들어 씁니다</h1>
+  <p class="lead"><span class="chip">겨울특강·보강 신청</span> 페이지를 만들고, <b>듀엣 보고</b>까지</p>
+
+  <section class="card">
+    <div class="when"><b>12월 28일 (월) 23:30</b><span>밤 11시 30분</span></div>
+    <ul class="notes">
+      <li>녹화본은 신청하신 분 모두에게 드립니다</li>
+      <li>노트북 필수 · 구글 계정 필요</li>
+    </ul>
+  </section>
+
+  <!-- 1. 고르기 → 2. 이름·번호 -->
+  <section class="card" id="formCard">
+    <form id="f" novalidate>
+      <span class="step">1 / 3</span>
+      <h2>어떻게 참여하실지 골라 주세요</h2>
+      <p class="h2sub">온라인과 오프라인은 참가비와 장소가 다릅니다.</p>
+      <div class="modes" role="radiogroup" aria-label="참여 방식">
+        <label class="mode"><input type="radio" name="mode" value="online">
+          <div class="top"><span class="nm">ONLINE</span><span class="pr">3만원</span></div>
+          <div class="ds">웨일(Whale)로 온라인 참여 · 현장에는 오지 않습니다</div>
+        </label>
+        <label class="mode"><input type="radio" name="mode" value="offline" id="offlineRadio">
+          <div class="top"><span class="nm">OFFLINE</span><span class="pr">5만원</span></div>
+          <div class="ds">현장 참석 · 최대 12명 · 장소는 추후 안내</div>
+          <div class="plus">● 끝나고 만들고 싶은 것 같이 구현</div>
+          <div class="closed">오프라인은 마감되었습니다. 온라인으로 신청해 주세요.</div>
+        </label>
+      </div>
+
+      <div style="margin-top:22px"><span class="step">2 / 3</span><h2>신청하시는 분</h2></div>
+      <label class="f" for="name">이름</label>
+      <input type="text" id="name" maxlength="20" autocomplete="name" placeholder="홍길동">
+      <label class="f" for="phone">휴대폰 번호</label>
+      <input type="tel" id="phone" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="010-1234-5678">
+      <input type="text" id="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="agree"><input type="checkbox" id="consent">
+        <span><b>개인정보 수집에 동의합니다.</b><br>세미나 안내와 입금 확인 연락을 위해 이름과 휴대폰 번호를 받습니다. 세미나가 끝나면 지웁니다.</span></label>
+      <button class="go" type="submit">다음</button>
+      <div class="err" id="err" role="alert" hidden></div>
+    </form>
+  </section>
+
+  <!-- 3. 확인 -->
+  <section class="card confirm" id="confirmCard" hidden>
+    <span class="step">3 / 3</span>
+    <h2>이 내용으로 신청할까요?</h2>
+    <div class="big" id="cBig"></div>
+    <div class="who" id="cWho"></div>
+    <p class="ask" id="cAsk"></p>
+    <button class="go" id="send">이걸로 신청</button>
+    <button class="ghost" id="back">온라인/오프라인 바꾸기</button>
+    <div class="err" id="err2" role="alert" hidden></div>
+  </section>
+
+  <section class="card done" id="done" hidden>
+    <div class="ic">🙌</div>
+    <h2>신청이 접수되었습니다</h2>
+    <div class="big" id="dBig"></div>
+    <div class="who" id="dWho"></div>
+    <div class="pay" id="dPay"></div>
+    <p>잘못 고르셨으면 안내 문자에 답장 주세요. 바꿔 드립니다.</p>
+    <a href="#" id="again">다른 분 신청하기</a>
+  </section>
+
+  <div class="foot">진행 · 안원우 원장님</div>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getFirestore, doc, setDoc, getDoc, serverTimestamp }
+  from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-lite.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyB5EXws2oa_szswUwsKBG2sB68cs3g2VzA",
+  authDomain: "seminar-96fc2.firebaseapp.com",
+  projectId: "seminar-96fc2",
+  appId: "1:147333450529:web:9e1d2302720852fcb90c60",
+});
+const db = getFirestore(app);
+const $ = id => document.getElementById(id);
+const COL = "ai1228_applications", KEY = "ai1228:done";
+
+// 입금 계좌가 정해지면 여기 한 줄만 채운다. 비어 있으면 "문자로 안내"라고 보여 준다.
+const ACCOUNT = "";
+
+const MODES = {
+  online:  { nm: "ONLINE",  pr: "3만원", ds: "웨일(Whale)로 온라인 참여", ds2: "현장에는 오지 않습니다 · 접속 주소는 문자로 안내",
+             ask: "현장(오프라인)이 아니라 <b>온라인</b> 참여가 맞으신가요?" },
+  offline: { nm: "OFFLINE", pr: "5만원", ds: "현장 참석 · 최대 12명", ds2: "장소는 추후 안내 · 끝나고 만들고 싶은 것 같이 구현",
+             ask: "온라인이 아니라 <b>현장에 직접 오시는</b> 신청이 맞으신가요?" },
+};
+const WHEN = "12/28(월) 밤 11:30";
+
+const digits = s => s.replace(/\D/g, "");
+const prettyPhone = d => d.length === 11 ? `${d.slice(0,3)}-${d.slice(3,7)}-${d.slice(7)}` : d.length === 10 ? `${d.slice(0,3)}-${d.slice(3,6)}-${d.slice(6)}` : d;
+$("phone").addEventListener("input", e => { e.target.value = prettyPhone(digits(e.target.value).slice(0, 11)); });
+const bigHtml = m => `<div class="nm">${MODES[m].nm}</div><div class="pr">${MODES[m].pr}</div><div class="ds">${MODES[m].ds}</div><div class="ds2">${WHEN} · ${MODES[m].ds2}</div>`;
+const show = id => ["formCard", "confirmCard", "done"].forEach(k => $(k).hidden = k !== id);
+const top = id => scrollTo({ top: $(id).offsetTop - 16, behavior: "smooth" });
+
+// 오프라인이 마감되면 관리 화면에서 켠 표시를 읽어 고르지 못하게 한다
+getDoc(doc(db, "ai1228_public", "status")).then(s => {
+  if (s.exists() && s.data().offlineClosed) { const r = $("offlineRadio"); r.checked = false; r.disabled = true; }
+}).catch(() => {});
+
+let pending = null;
+function fail(msg, id = "err"){ $(id).textContent = msg; $(id).hidden = false; }
+
+// 1·2단계 → 확인 화면
+$("f").addEventListener("submit", ev => {
+  ev.preventDefault(); $("err").hidden = true;
+  const m = (document.querySelector('input[name=mode]:checked') || {}).value;
+  const name = $("name").value.replace(/\s+/g, ""), phone = digits($("phone").value);
+  if (!m) { fail("온라인과 오프라인 중 하나를 골라 주세요."); return top("formCard"); }
+  if (!name) return fail("이름을 적어 주세요.");
+  if (!/^01[016789][0-9]{7,8}$/.test(phone)) return fail("휴대폰 번호를 확인해 주세요. (예: 010-1234-5678)");
+  if (!$("consent").checked) return fail("개인정보 수집에 동의해 주셔야 신청할 수 있어요.");
+  pending = { mode: m, name, phone };
+  $("cBig").innerHTML = bigHtml(m);
+  $("cWho").textContent = `${name} · ${prettyPhone(phone)}`;
+  $("cAsk").innerHTML = MODES[m].ask;
+  $("err2").hidden = true; show("confirmCard"); top("confirmCard");
+});
+$("back").addEventListener("click", () => { show("formCard"); top("formCard"); });
+
+// 3단계 → 저장
+$("send").addEventListener("click", async () => {
+  if (!pending) return;
+  const { mode, name, phone } = pending;
+  $("send").disabled = true; $("send").textContent = "보내는 중…"; $("err2").hidden = true;
+  try {
+    // 숨은 칸이 채워져 있으면(자동 입력 봇) 저장하지 않는다
+    // 문서 이름을 "번호_이름"으로 저장한다. 같은 이름·번호로 이미 신청했으면 보안 규칙이 막는다(덮어쓰기 금지).
+    if (!$("website").value) await setDoc(doc(db, COL, `${phone}_${name}`), { name, phone, mode, consent: true, createdAt: serverTimestamp() });
+    try { localStorage.setItem(KEY, JSON.stringify(pending)); } catch (e) {}
+    showDone(pending);
+  } catch (e) {
+    if (e && e.code === "permission-denied") fail("이미 같은 이름과 번호로 신청하셨어요. 온라인/오프라인을 바꾸시려면 안내 문자에 답장 주세요.", "err2");
+    else fail("신청이 저장되지 않았어요. 잠시 뒤 다시 눌러 주세요.", "err2");
+  } finally { $("send").disabled = false; $("send").textContent = "이걸로 신청"; }
+});
+
+function showDone({ mode, name, phone }){
+  $("dBig").innerHTML = bigHtml(mode);
+  $("dWho").textContent = `${name} · ${prettyPhone(phone)}`;
+  $("dPay").innerHTML = ACCOUNT
+    ? `<b>참가비 ${MODES[mode].pr}</b> 입금 계좌<br><b>${ACCOUNT}</b><br>입금자명이 신청자와 다르면 안내 문자에 알려 주세요.`
+    : `<b>참가비 ${MODES[mode].pr}</b> 입금 계좌는 <b>문자로 안내</b>드립니다.`;
+  show("done"); top("done");
+}
+
+$("again").addEventListener("click", e => {
+  e.preventDefault();
+  try { localStorage.removeItem(KEY); } catch (err) {}
+  pending = null; $("f").reset(); show("formCard"); top("formCard");
+});
+
+// 이미 신청한 기기로 다시 열면 접수 화면을 보여 준다
+try { const o = JSON.parse(localStorage.getItem(KEY) || "null"); if (o && MODES[o.mode]) showDone(o); } catch (e) {}
+</script>
+</body>
+</html>
